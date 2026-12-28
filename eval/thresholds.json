@@ -1,0 +1,9 @@
+{
+  "retrieval.hybrid_faiss.precision@1": 0.85,
+  "retrieval.hybrid_faiss.mrr": 0.85,
+  "retrieval.hybrid_chroma.precision@1": 0.85,
+  "triage.category_accuracy": 0.75,
+  "answers.faithfulness": 0.9,
+  "answers.auto_answer_rate": 0.85,
+  "answers.out_of_scope_handoff_rate": 0.8
+}
