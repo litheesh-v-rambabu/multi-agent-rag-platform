@@ -1,0 +1,29 @@
+[project]
+name = "support-rag"
+version = "2.0.0"
+description = "Multi-agent RAG platform for support operations: LangGraph agents, hybrid retrieval, QLoRA triage, FastAPI microservices and an MCP server"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Litheesh Velakaturi Rambabu" }]
+
+[project.scripts]
+support-rag-mcp = "support_rag.mcp_server:main"
+support-rag-eval = "support_rag.evaluation.run_eval:main"
+
+[tool.setuptools.packages.find]
+include = ["support_rag*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
+
+[tool.ruff]
+line-length = 132
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "B905"]

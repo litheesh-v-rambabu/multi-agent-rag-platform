@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: python -m pytest
+
+  eval-gate:
+    # Retrieval metrics, triage accuracy and LLM-as-judge answer scores; fails the build when any
+    # metric drops below eval/thresholds.json. Uses the hosted judge when OPENAI_API_KEY is set.
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Evaluate and gate
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LLM_PROVIDER: ${{ secrets.OPENAI_API_KEY != '' && 'openai' || 'local' }}
+        run: python -m support_rag.evaluation.run_eval --out reports --gate eval/thresholds.json
+      - run: cat reports/eval.md >> "$GITHUB_STEP_SUMMARY"
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: reports/
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t support-rag:ci .
+      - name: Smoke test the gateway container
+        run: |
+          docker run -d --name gw -p 8000:8000 support-rag:ci
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 2; done
+          curl -sf localhost:8000/v1/ask -H 'content-type: application/json' \
+            -d '{"query":"How do I reset my password?"}' | python -c "import json,sys; r=json.load(sys.stdin); assert r['route']=='auto_answer', r; print(r['answer'])"
+          docker logs gw

@@ -7,3 +7,8 @@ venv/
 .DS_Store
 .pytest_cache/
 data/*.jsonl
+reports/
+artifacts/
+chroma_db/
+*.egg-info/
+.ruff_cache/

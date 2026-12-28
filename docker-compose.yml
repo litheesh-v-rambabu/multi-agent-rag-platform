@@ -1,0 +1,39 @@
+# Three services: the gateway runs the agent graph and calls retrieval and triage over HTTP.
+#   docker compose up --build
+#   curl -s localhost:8000/v1/ask -H 'content-type: application/json' -d '{"query":"How do I reset my password?"}'
+x-service: &service
+  build: .
+  image: support-rag:latest
+  restart: unless-stopped
+
+services:
+  retrieval:
+    <<: *service
+    environment:
+      SERVICE: retrieval_service
+      PORT: "8001"
+      VECTOR_BACKEND: ${VECTOR_BACKEND:-faiss}
+    ports: ["8001:8001"]
+
+  triage:
+    <<: *service
+    environment:
+      SERVICE: triage_service
+      PORT: "8002"
+      CLASSIFIER_ADAPTER_DIR: ${CLASSIFIER_ADAPTER_DIR:-}
+    ports: ["8002:8002"]
+
+  gateway:
+    <<: *service
+    environment:
+      SERVICE: gateway
+      PORT: "8000"
+      RETRIEVAL_URL: http://retrieval:8001
+      TRIAGE_URL: http://triage:8002
+      LLM_PROVIDER: ${LLM_PROVIDER:-local}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+    ports: ["8000:8000"]
+    depends_on:
+      retrieval: { condition: service_healthy }
+      triage: { condition: service_healthy }

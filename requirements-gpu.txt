@@ -1,0 +1,9 @@
+# QLoRA fine-tuning of the triage classifier (CUDA GPU required)
+#   python -m support_rag.classifier.qlora --output artifacts/triage-qlora
+-r requirements.txt
+torch>=2.3
+transformers>=4.44
+peft>=0.12
+bitsandbytes>=0.43
+accelerate>=0.33
+datasets>=2.20

@@ -1,0 +1,4 @@
+# Optional: real sentence embeddings and a cross-encoder re-ranker
+#   EMBEDDER=sentence-transformers RERANKER=cross-encoder
+-r requirements.txt
+sentence-transformers>=3.0
