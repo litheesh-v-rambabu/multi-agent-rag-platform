@@ -1,5 +1,10 @@
+---
+category: general
+---
 # Status page and incidents
 
-Check service status, incident updates, and maintenance windows.
+Current service status, scheduled maintenance and past incidents are published on the status page. Subscribe by email, SMS, RSS or webhook to be notified when an incident starts and ends.
 
-Steps: open Settings, follow the on-screen guidance for status page and incidents, and contact support if the issue continues. This is a sample support article written for the public demo corpus.
+During an incident, updates are posted at least every 30 minutes until it is resolved. A post-incident report with the root cause is published within five business days for any major outage.
+
+Scheduled maintenance is announced at least 72 hours in advance and is planned outside business hours in the affected region. Check the status page before opening a ticket about a widespread problem.

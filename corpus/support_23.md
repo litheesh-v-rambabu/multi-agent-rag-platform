@@ -1,5 +1,10 @@
+---
+category: technical
+---
 # Integrations setup
 
-Connect Slack, email, and CRM integrations and test the connection.
+Integrations with Slack, Jira, GitHub and Salesforce are set up from **Settings > Integrations**. Only admins can connect an integration.
 
-Steps: open Settings, follow the on-screen guidance for integrations setup, and contact support if the issue continues. This is a sample support article written for the public demo corpus.
+Each integration uses OAuth, so you sign in to the other service and approve the requested permissions. If the connection shows `INT-401 token revoked`, the token was removed on the other side; disconnect and connect again.
+
+The Jira integration can create a linked issue from any ticket and sync status both ways. The Slack integration posts new urgent tickets to a channel and lets agents reply from Slack.

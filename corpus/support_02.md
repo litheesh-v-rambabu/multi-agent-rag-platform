@@ -1,5 +1,10 @@
+---
+category: billing
+---
 # Billing invoice download
 
-Download invoices and receipts from Billing settings for accounting and expense reports.
+Workspace owners and billing admins can download invoices from **Settings > Billing > Invoices**. Each invoice is available as a PDF and as a CSV line-item export.
 
-Steps: open Settings, follow the on-screen guidance for billing invoice download, and contact support if the issue continues. This is a sample support article written for the public demo corpus.
+Invoices are generated on the first day of each billing cycle. If your plan changed in the middle of a cycle, the invoice shows a prorated line for the old plan and the new plan.
+
+To add a VAT or GST number, a purchase order number, or a different company address to future invoices, edit the billing profile before the next cycle starts. Past invoices cannot be reissued with a new address, but support can issue a credit note and a corrected invoice for the current period.

@@ -1,5 +1,10 @@
+---
+category: billing
+---
 # Payment method update
 
-Update card or bank payment method and fix failed payment retries.
+Billing admins can update the card on file from **Settings > Billing > Payment method**. We accept Visa, Mastercard, American Express, and, for annual Enterprise plans, bank transfer and invoices with 30-day terms.
 
-Steps: open Settings, follow the on-screen guidance for payment method update, and contact support if the issue continues. This is a sample support article written for the public demo corpus.
+If a payment fails, we retry the card three times over seven days and email the billing contact each time. After the last failed retry the workspace switches to read-only mode until a valid payment method is added.
+
+Updating the card does not trigger an immediate charge unless an invoice is overdue, in which case the overdue amount is charged right away.

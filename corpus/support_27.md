@@ -1,5 +1,10 @@
+---
+category: general
+---
 # Language settings
 
-Change interface and notification language preferences.
+Each user can choose the interface language under **Profile > Language**. The product is available in 18 languages.
 
-Steps: open Settings, follow the on-screen guidance for language settings, and contact support if the issue continues. This is a sample support article written for the public demo corpus.
+Admins set the default language for the help center and for system emails under **Settings > Localization**. Customer-facing messages are sent in the language detected from the customer's browser when a translation exists, and in the default language otherwise.
+
+Dates and numbers follow the selected locale. Right-to-left languages such as Arabic and Hebrew are supported in the help center and in the agent workspace.

@@ -1,5 +1,10 @@
+---
+category: technical
+---
 # App crashing on startup
 
-Troubleshoot crashes on launch: cache, version, device logs, and safe mode.
+If the desktop app closes immediately after it opens, first update to the latest version from the download page. Version 4.2.0 fixed a crash on startup caused by a corrupted local cache.
 
-Steps: open Settings, follow the on-screen guidance for app crashing on startup, and contact support if the issue continues. This is a sample support article written for the public demo corpus.
+To clear the cache manually, quit the app and delete the `Cache` folder in the app data directory (`%APPDATA%` on Windows, `~/Library/Application Support` on macOS). Your data is stored on the server and is not lost.
+
+If the crash continues, start the app with the `--disable-gpu` flag to rule out graphics driver problems, then send the crash log from the `logs` folder to support in a technical ticket.

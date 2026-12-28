@@ -1,5 +1,13 @@
+---
+category: general
+---
 # Ticket priority guide
 
-How ticket priority and SLA response times work for support operations.
+Support assigns every ticket a priority that sets the response target.
 
-Steps: open Settings, follow the on-screen guidance for ticket priority guide, and contact support if the issue continues. This is a sample support article written for the public demo corpus.
+**Urgent (P1):** the product is down or data is at risk for many users; first response within 1 hour, around the clock.
+**High (P2):** a core feature is broken with no workaround; first response within 4 business hours.
+**Normal (P3):** a feature is partly broken or a workaround exists; first response within 1 business day.
+**Low (P4):** questions, how-to requests and feature requests; first response within 2 business days.
+
+Mention the number of affected users and any error codes in your ticket so it can be triaged correctly.

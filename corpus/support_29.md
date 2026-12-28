@@ -1,5 +1,10 @@
+---
+category: billing
+---
 # Billing contact change
 
-Change the billing contact and invoice recipient email.
+The billing contact receives invoices, payment receipts and failed-payment emails. The workspace owner can change it under **Settings > Billing > Billing contact**.
 
-Steps: open Settings, follow the on-screen guidance for billing contact change, and contact support if the issue continues. This is a sample support article written for the public demo corpus.
+The billing contact does not need a seat in the workspace; any email address can be used, including a shared finance inbox. You can add up to three additional CC addresses for invoices.
+
+Changing the billing contact does not change who can manage the subscription. Only the owner and users with the Billing admin role can change the plan or the payment method.

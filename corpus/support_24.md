@@ -1,5 +1,10 @@
+---
+category: general
+---
 # Custom fields
 
-Create and manage custom ticket fields for extraction and triage.
+Admins can add custom fields to tickets from **Settings > Tickets > Fields**. Supported types are text, number, date, dropdown, multi-select and checkbox.
 
-Steps: open Settings, follow the on-screen guidance for custom fields, and contact support if the issue continues. This is a sample support article written for the public demo corpus.
+Each workspace can have up to 200 custom fields. Fields can be required when a ticket is solved, shown only to agents, or shown on the customer form.
+
+Renaming a field keeps its history, but deleting a field removes its values from every ticket. Use the API name of the field, shown next to its label, in automations and API calls.
